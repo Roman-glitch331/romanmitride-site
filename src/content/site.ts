@@ -11,7 +11,7 @@ export const identite = {
   zone: 'Basé à Pau et à Bordeaux, j’interviens dans toute la France.',
   zoneCourte: 'Toute la France, depuis Pau et Bordeaux',
   telephone: '0628783455',
-  email: 'romanmitridebmx@gmail.com',
+  email: 'contact@romanmitride.fr',
   instagram: 'https://www.instagram.com/romanmitride/',
   tiktok: 'https://www.tiktok.com/@roman_mitride',
 };
@@ -29,16 +29,12 @@ export const phraseCitable =
   'Roman Mitride est un rider professionnel de BMX Flatland, 17e de la Coupe du monde UCI au FISE Montpellier 2025 ' +
   'et 6e aux Championnats de France 2023, qui propose des shows, des initiations et des tournages partout en France.';
 
-// Meta description de l'accueil (≤ 160 caractères, la phrase citable est trop longue pour Google).
-export const descriptionAccueil =
-  'Rider professionnel de BMX Flatland basé à Pau et Bordeaux : shows, initiations et tournages partout en France. 17e de la Coupe du monde UCI 2025.';
-
 export const flatlandEnDeuxPhrases =
   'Le BMX Flatland, c’est l’art de faire tourner, pivoter et tenir en équilibre un BMX sur un sol plat, sans rampe ni module. ' +
   'Chaque figure s’enchaîne comme une chorégraphie : un spectacle technique et fluide, lisible par tous les publics.';
 
 export const tarifs = {
-  showAPartirDe: 400,
+  showAPartirDe: 500,
   mentionDevis:
     'Chaque devis est construit en fonction de la prestation : il est donc discuté au téléphone avant sa rédaction.',
 };
@@ -54,7 +50,38 @@ export const aPropos = {
   titreAccent: 'entre Pau et Bordeaux',
 };
 
-export const partenairesDuo = ['Kevin Meyer', 'Anatole Rahain', 'Maxime Luchetti'];
+// Section « Dans la presse » de l'accueil (interview BICROSS MAGAZINE n°10, été 2026, rubrique Flatland).
+// Extraits mot pour mot, contrôlés sur les photos du magazine (pages 74 à 78) ; ne jamais modifier un mot.
+// Pas de lien (aucune version en ligne), pas d'appel à l'action commercial dans cette section.
+export const presse = {
+  magazine: 'BICROSS MAGAZINE',
+  numero: '10',
+  periode: 'été 2026',
+  rubrique: 'Flatland',
+  extraits: [
+    {
+      question: 'Pourquoi le flat ? Et les autres disciplines du bmx ?',
+      reponse: ['En flat, au contraire, je pouvais essayer 500 fois sans la peur de tomber d\'une grosse hauteur. Tu progresses uniquement par la répétition, et ça m\'a plus parlé.'],
+    },
+    {
+      question: 'Qu\'est-ce qui t\'as accroché dans le bmx ?',
+      reponse: [
+        'Le sentiment de réussir une figure après des semaines à y penser, à galérer, à tomber… c\'est une émotion incroyablement puissante.',
+        'Et puis le flat c\'est hyper accessible : j\'ai juste besoin de mon vélo et d\'un sol plat, je peux rouler presque partout.',
+      ],
+    },
+    {
+      question: 'C\'est quoi ton style ?',
+      reponse: ['Je pense vraiment que le riding ressemble toujours à la personnalité du rider […]. Le mien est assez brut, rapide, instinctif. Et je préfère largement une figure simple mais bien exécutée avec du flow, plutôt qu\'un trick ultra tech.'],
+    },
+    {
+      question: 'Quel est l\'objectif au final ?',
+      reponse: ['Aujourd\'hui, mon vrai objectif c\'est simplement de continuer à rouler, découvrir de nouveaux lieux avec mon vélo, rencontrer de nouvelles personnes et garder la passion le plus longtemps possible.'],
+    },
+  ],
+};
+
+export const partenairesDuo =['Kevin Meyer', 'Anatole Rahain', 'Maxime Luchetti'];
 
 export const credits = {
   weidemann: 'Olivier Weidemann',

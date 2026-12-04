@@ -7,10 +7,16 @@
 	root * /var/www/romanmitride/current
 	encode zstd gzip
 
+	# Doublons d'URL : /index et /index.html -> /, slash final -> sans slash
+	@accueil path /index /index.html
+	redir @accueil / permanent
+	@slash path_regexp slash ^(.+)/$
+	redir @slash {re.slash.1} permanent
+
 	# /page.html -> /page (sauf l'URL figée de l'application OAuth et la 404)
 	@html {
 		path_regexp html ^(.+)\.html$
-		not path /confidentialite.html /404.html
+		not path /confidentialite.html /confidentialite-evenementiel.html /404.html
 	}
 	redir @html {re.html.1} permanent
 
