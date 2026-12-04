@@ -1,0 +1,15 @@
+---
+// Fiche « En bref » d'une page de prestation.
+interface Props { lignes: { label: string; valeur: string }[] }
+const { lignes } = Astro.props;
+---
+<section class="cadre grid gap-x-16 gap-y-6 pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-24">
+  <h2 class="titre titre-2">En bref</h2>
+  <dl class="border-t border-ligne">
+    {lignes.map((f) => (
+      <div class="grid gap-x-8 border-b border-ligne py-4 sm:grid-cols-[9rem_1fr]">
+        <dt class="text-attenue">{f.label}</dt><dd>{f.valeur}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
