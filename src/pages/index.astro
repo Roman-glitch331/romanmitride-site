@@ -53,7 +53,7 @@ const jsonld = [{
       <source media="(min-width: 768px)" srcset={heroDesk.src} type="image/avif" />
       <source media="(min-width: 768px)" srcset={heroDeskWebp.src} type="image/webp" />
       <source srcset={heroMob.src} type="image/avif" />
-      <img src={heroMobWebp.src} alt={medias.hero.alt}
+      <img src={heroMobWebp.src} alt={medias.hero.alt} width={heroMobWebp.attributes.width} height={heroMobWebp.attributes.height}
         class="block h-[68svh] w-full object-cover object-[center_25%] md:absolute md:inset-0 md:h-full md:object-[20%_center]" fetchpriority="high" decoding="async" />
     </picture>
     <div class="pointer-events-none absolute inset-x-0 top-0 h-[68svh] bg-gradient-to-t from-fond via-transparent to-fond/40 md:hidden"></div>
