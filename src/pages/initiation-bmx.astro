@@ -1,47 +1,59 @@
 ---
+import { getImage } from 'astro:assets';
 import ServicePage from '../layouts/ServicePage.astro';
+import Bloc from '../components/Bloc.astro';
+import Fiche from '../components/Fiche.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import { photo } from '../content/photos';
-import { TODO, identite, technique, medias } from '../content/site';
+import { identite, tarifs, medias } from '../content/site';
+const img = await getImage({ src: photo(medias.pages.initiation.photo), width: 1500, format: 'avif' });
 ---
 <ServicePage
   title="Initiation BMX Flatland pour votre public · Roman Mitride"
   description="Initiation BMX Flatland par un rider professionnel pour collectivités, festivals et entreprises : jusqu’à 8 vélos fournis, partout en France."
-  h1="Initiation BMX Flatland"
-  intro="Passer du statut de spectateur à celui de rider : une initiation au BMX Flatland encadrée par un professionnel, avec jusqu’à 8 vélos fournis."
-  image={photo(medias.pages.initiation.photo)}
-  imageAlt={medias.pages.initiation.alt}
   slug="initiation-bmx"
   serviceName="Initiation BMX Flatland"
-  fiche={[
+  offre={{ '@type': 'Offer', priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: tarifs.initiationAPartirDe } }}
+>
+  <Fragment slot="head"><link rel="preload" as="image" href={img.src} fetchpriority="high" /></Fragment>
+  <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt={medias.pages.initiation.alt} fetchpriority="high" decoding="sync"
+    class="aspect-[4/3] w-full object-cover md:aspect-[21/9] md:object-[center_60%]" />
+  <section class="cadre grid gap-x-16 gap-y-5 pt-10 md:grid-cols-2 md:pt-14">
+    <h1 class="titre titre-1">Initiation BMX Flatland</h1>
+    <p class="max-w-xl self-end text-lg">Passer du statut de spectateur à celui de rider : une initiation au BMX Flatland encadrée par un professionnel, avec jusqu’à 8 vélos fournis.</p>
+  </section>
+
+  <Fiche lignes={[
     { label: 'Matériel', valeur: 'Jusqu’à 8 vélos fournis' },
     { label: 'Public', valeur: 'Adapté lors de l’échange téléphonique' },
-    { label: 'Durée', valeur: TODO('durée d’une initiation') },
+    { label: 'Durée', valeur: 'Sur une demi-journée, en fonction du rythme de passage de votre événement et de l’espace disponible' },
     { label: 'Installation', valeur: 'Sol plat, aucune rampe ni module' },
-    { label: 'Tarif', valeur: 'Sur devis, discuté au téléphone' },
+    { label: 'Tarif', valeur: `À partir de ${tarifs.initiationAPartirDe} €, devis discuté au téléphone` },
     { label: 'Zone', valeur: identite.zoneCourte },
-  ]}
->
+  ]} />
+
+  <section class="cadre grid items-center gap-x-16 gap-y-10 pt-16 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:pt-24">
+    <div class="aspect-[9/14] overflow-hidden"><LazyVideo name={medias.pages.initiation.video} label="Démonstration de BMX Flatland dans un gymnase" /></div>
+    <div class="texte max-w-2xl text-lg">
   <p>
     Une <strong>initiation BMX Flatland</strong>, c’est l’occasion pour votre public de découvrir de l’intérieur une discipline
     qu’il a souvent seulement vue en vidéo. Pas de rampe, pas de vitesse, pas de saut : le Flatland se pratique sur un sol plat,
     en équilibre, ce qui en fait une porte d’entrée accessible vers le BMX. On apprend à sentir le vélo, à trouver son
     équilibre, à réussir ses premiers mouvements, et on repart avec l’envie de continuer.
   </p>
+    </div>
+  </section>
 
-  <h2>Comment se passe une initiation ?</h2>
+  <Bloc titre="Comment se passe une initiation ?">
   <p>
     Je fournis <strong>jusqu’à 8 vélos</strong>, ce qui permet de faire tourner les participants et de garder un rythme soutenu.
     Chaque atelier commence par une courte démonstration pour montrer ce qu’est le Flatland, puis chacun passe à la pratique,
     guidé pas à pas. Les exercices sont choisis selon l’âge et l’aisance des participants : l’objectif n’est pas la performance,
     mais le plaisir de réussir quelque chose de nouveau sur un vélo.
   </p>
+  </Bloc>
 
-  <div class="not-prose my-8 aspect-[9/16] max-w-xs overflow-hidden rounded-3xl sm:max-w-sm">
-    <LazyVideo name={medias.pages.initiation.video} label="Démonstration de BMX Flatland dans un gymnase" />
-  </div>
-
-  <h2>Pour qui ?</h2>
+  <Bloc titre="Pour qui ?">
   <p>
     L’initiation s’adresse à tous ceux qui veulent proposer une <strong>animation BMX</strong> participative plutôt que seulement
     un spectacle :
@@ -56,20 +68,22 @@ import { TODO, identite, technique, medias } from '../content/site';
     Pour les écoles, l’intervention prend la forme d’une démonstration et d’une découverte encadrée : parlons-en au téléphone
     pour définir un format adapté à votre établissement.
   </p>
+  </Bloc>
 
-  <h2>Show et initiation : le bon combo</h2>
+  <Bloc titre="Show et initiation : le bon combo">
   <p>
     Beaucoup d’organisateurs associent les deux : un <a href="/show-bmx">show BMX Flatland</a> pour capter l’attention, puis
     une initiation pour que le public passe à l’action. Le show donne envie, l’initiation fait vivre l’expérience. Sur un
     événement d’une ou plusieurs journées, cette combinaison crée un vrai point de rendez-vous.
   </p>
+  </Bloc>
 
-  <h2>Organisation et devis</h2>
+  <Bloc titre="Organisation et devis">
   <p>
     L’initiation se déroule sur un <strong>sol plat</strong>, à l’intérieur comme à l’extérieur. La durée, le nombre de
     participants et l’espace nécessaire sont définis ensemble. Chaque devis est construit en fonction de la prestation et
     discuté au téléphone avant sa rédaction. {identite.zone}
   </p>
-  <!-- TODO(Roman) : durée type, âge minimum, surface, équipements de sécurité fournis (casques ?). -->
-  <p>Des questions ? Consultez la <a href="/faq">FAQ</a> ou demandez directement un devis.</p>
+  </Bloc>
+
 </ServicePage>

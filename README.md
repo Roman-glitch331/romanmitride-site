@@ -11,19 +11,15 @@ Site vitrine de Roman Mitride, rider professionnel de BMX Flatland. Astro + Reac
 | Téléphone, e-mail, réseaux, villes | `identite` |
 | Palmarès (avec la source !) | `palmares` |
 | Phrase de présentation reprise partout | `phraseCitable` |
-| Explication du Flatland | `flatlandEnDeuxPhrases` |
 | Prix « à partir de », mention sur les devis | `tarifs` |
 | Surface nécessaire | `technique` |
-| Titre de la section À propos | `aPropos` |
 | Les 4 cartes prestations (texte, vidéo) | `cartes` |
-| Section « Pour qui ? » | `publics` |
-| Questions de la FAQ | `faq` |
 | Vidéos Instagram et lien vers chaque post | `reels` |
 | Mentions légales (siège, SIRET…) | `editeur`, `hebergeur` |
 | Photo du hero, portrait, photos et vidéos des pages, galerie | `medias` |
 | Photographes | `credits` |
 
-Les **textes longs des pages prestations** sont dans `src/pages/show-bmx.astro`, `initiation-bmx.astro` et
+Les **textes longs des pages prestations** sont dans `src/pages/index.astro` (À propos), `show-bmx.astro`, `initiation-bmx.astro` et
 `tournage-bmx.astro` : modifier le texte entre les balises `<p>…</p>`, sans toucher au reste.
 
 Les **couleurs** sont en haut de `src/styles/global.css` (bloc `@theme`).

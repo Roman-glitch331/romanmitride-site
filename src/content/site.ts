@@ -1,8 +1,6 @@
 // Source unique de tous les faits et textes affichés sur le site.
-// Règle : rien d'inventé. Une information non fournie par Roman reste un TODO visible.
+// Règle : rien d'inventé. Une information non fournie par Roman n'est pas affichée.
 // Sources : prompt-site-romanmitride_1.md + réponses de Roman (2026-09-25 et 2026-09-28).
-
-export const TODO = (what: string) => `[À compléter : ${what}]`;
 
 export const identite = {
   nom: 'Roman Mitride',
@@ -24,17 +22,14 @@ export const palmares = [
     source: 'https://www.fatbmx.com/bmx-freestyle/item/58777-2023-french-national-flatland-championship-flatland-saint-quentin-en-yvelines-france' },
 ];
 
-// Phrase factuelle reprise à l'identique partout (référencement IA).
+// Phrase factuelle des données structurées et de llms.txt (pas affichée sur les pages).
 export const phraseCitable =
   'Roman Mitride est un rider professionnel de BMX Flatland, 17e de la Coupe du monde UCI au FISE Montpellier 2025 ' +
   'et 6e aux Championnats de France 2023, qui propose des shows, des initiations et des tournages partout en France.';
 
-export const flatlandEnDeuxPhrases =
-  'Le BMX Flatland, c’est l’art de faire tourner, pivoter et tenir en équilibre un BMX sur un sol plat, sans rampe ni module. ' +
-  'Chaque figure s’enchaîne comme une chorégraphie : un spectacle technique et fluide, lisible par tous les publics.';
-
 export const tarifs = {
   showAPartirDe: 500,
+  initiationAPartirDe: 800,
   mentionDevis:
     'Chaque devis est construit en fonction de la prestation : il est donc discuté au téléphone avant sa rédaction.',
 };
@@ -42,12 +37,6 @@ export const tarifs = {
 // Conditions techniques (confirmées par Roman le 2026-09-29).
 export const technique = {
   surface: '40 m² minimum',
-};
-
-// Titre de la section « À propos » de l'accueil.
-export const aPropos = {
-  titre: 'Rider professionnel,',
-  titreAccent: 'entre Pau et Bordeaux',
 };
 
 // Section « Dans la presse » de l'accueil (interview BICROSS MAGAZINE n°10, été 2026, rubrique Flatland).
@@ -81,33 +70,22 @@ export const presse = {
   ],
 };
 
-export const partenairesDuo =['Kevin Meyer', 'Anatole Rahain', 'Maxime Luchetti'];
+export const partenairesDuo = ['Kevin Meyer', 'Anatole Rahain', 'Maxime Luchetti'];
 
 export const credits = {
   weidemann: 'Olivier Weidemann',
-  // Photo de show avec le public : l'auteur n'est pas Stéphane Bar (correction de Roman, 2026-09-28).
-  public: TODO('photographe de la photo de show avec le public'),
 };
 
-// Cartes de l'accueil (4 prestations, 3 pages dédiées).
+// Prestations de l'accueil (4 entrées, 3 pages dédiées).
 export const cartes = [
   { titre: 'Show solo', href: '/show-bmx', video: 'demonstration-bmx-flatland-contest',
     texte: 'Une démonstration de 5 à 15 minutes, plusieurs passages possibles dans la journée, avec animation au micro.' },
   { titre: 'Show duo', href: '/show-bmx#duo', video: 'show-bmx-flatland-public',
-    texte: `30 à 40 minutes à deux riders pros : ${partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1')}.` },
+    texte: `Jusqu’à 30 minutes à deux riders pros : ${partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1')}.` },
   { titre: 'Initiation BMX', href: '/initiation-bmx', video: 'initiation-bmx-gymnase',
     texte: 'Faire essayer le BMX à votre public, jusqu’à 8 vélos fournis.' },
   { titre: 'Tournages & images', href: '/tournage-bmx', video: 'hero-bmx-flatland-coucher-de-soleil',
     texte: 'Vidéo, photo, publicité, clip, contenu de marque : un rider pour vos images.' },
-];
-
-export const publics = [
-  { titre: 'Festivals', texte: 'Un temps fort visuel entre deux concerts ou en déambulation.' },
-  { titre: 'Collectivités', texte: 'Fêtes de ville, marchés de Noël, journées sportives.' },
-  { titre: 'Salons', texte: 'Attirer du monde sur un stand ou animer une allée.' },
-  { titre: 'Entreprises', texte: 'Séminaires, soirées, inaugurations, journées d’équipe.' },
-  { titre: 'Écoles', texte: 'Une démonstration pour découvrir une discipline spectaculaire du BMX.' },
-  { titre: 'Marques et agences', texte: 'Contenus, tournages, activations événementielles.' },
 ];
 
 // Vitrine « Instagram » : vidéos hébergées sur le site (aucun cookie), avec la bande-son de chaque publication.
@@ -131,28 +109,6 @@ export const hebergeur = {
   adresse: '2 rue Kellermann, 59100 Roubaix, France',
   telephone: '+33 9 72 10 10 07',
 };
-
-export const faq = [
-  { q: 'Combien coûte un show de BMX Flatland ?',
-    r: `Les shows commencent à ${tarifs.showAPartirDe} €. ${tarifs.mentionDevis}`, lien: '/show-bmx' },
-  { q: 'Combien de temps dure un show ?',
-    r: 'Un show solo dure entre 5 et 15 minutes, et plusieurs passages sont possibles dans la même journée. Un show duo dure entre 30 et 40 minutes.', lien: '/show-bmx' },
-  { q: 'Qu’est-ce que le BMX Flatland ?', r: flatlandEnDeuxPhrases, lien: '/#a-propos' },
-  { q: 'Faut-il une rampe ou une structure ?',
-    r: 'Non. Le Flatland se pratique sur un sol plat : pas de rampe, pas de module à installer. C’est ce qui le rend facile à accueillir sur une place, dans une salle ou sur un stand.', lien: '/show-bmx' },
-  { q: 'Quelle surface faut-il prévoir ?',
-    r: `${technique.surface}, sur un sol plat et adhérent : pas de rampe ni de module à installer.`, lien: '/show-bmx' },
-  { q: 'Vous déplacez-vous partout en France ?',
-    r: identite.zone + ' Les frais de déplacement sont intégrés au devis.', lien: '/#devis' },
-  { q: 'Combien de personnes peuvent participer à une initiation ?',
-    r: 'Jusqu’à 8 vélos sont fournis pour l’initiation. Le déroulé est adapté à votre public lors de l’échange téléphonique.', lien: '/initiation-bmx' },
-  { q: 'Le show peut-il être commenté au micro ?',
-    r: 'Oui, le show solo peut être accompagné d’une animation au micro pour expliquer les figures au public.', lien: '/show-bmx' },
-  { q: 'Avec qui se fait le show duo ?',
-    r: `Avec un autre rider professionnel : ${partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1')}, selon les disponibilités.`, lien: '/show-bmx#duo' },
-  { q: 'Comment obtenir un devis ?',
-    r: 'Par téléphone, par e-mail ou via le formulaire. Chaque devis est adapté à votre événement et discuté au téléphone avant d’être rédigé.', lien: '/#devis' },
-];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MÉDIAS : quelle photo / vidéo va où. Photos dans src/assets/photos/, vidéos dans public/media/
@@ -180,7 +136,7 @@ export const medias = {
   // Galerie de l'accueil : [fichier, texte alternatif (décrire la figure et le lieu), photographe]. Les 6 premières s'affichent sur mobile.
   galerie: [
     ['bmx-flatland-manege-heure-doree.jpg', 'Roman Mitride en équilibre sur la roue avant, sur un miroir d’eau devant un manège à l’heure dorée', credits.weidemann],
-    ['show-bmx-flatland-public.jpg', 'Roman Mitride pendant un show de BMX Flatland, le public souriant derrière les barrières', credits.public],
+    ['show-bmx-flatland-public.jpg', 'Roman Mitride pendant un show de BMX Flatland, le public souriant derrière les barrières', undefined],
     ['bmx-flatland-eclaboussure.jpg', 'Figure de BMX Flatland dans un miroir d’eau, gerbe d’éclaboussures sous un ciel d’orage', credits.weidemann],
     ['bmx-flatland-statue-vertical.jpg', 'Rotation du BMX au crépuscule, devant une statue et des grilles en fer forgé', credits.weidemann],
     ['bmx-flatland-vue-plongee-ombre.jpg', 'Vue en plongée d’une figure de BMX Flatland, l’ombre du rider projetée sur un sol rayé', credits.weidemann],
