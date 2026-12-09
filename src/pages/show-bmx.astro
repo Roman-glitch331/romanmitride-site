@@ -10,8 +10,8 @@ const duo = partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1');
 const foule = await getImage({ src: photo(medias.pages.show.photo), width: 1920, format: 'webp' });
 ---
 <ServicePage
-  title="Show BMX Flatland pour vos événements · Roman Mitride"
-  description={`Show BMX Flatland solo (5 à 15 min, plusieurs passages) ou duo (jusqu’à 30 min) par un rider professionnel, partout en France. Dès ${tarifs.showAPartirDe} €, devis sur mesure.`}
+  title="Show et démonstration BMX pour vos événements · Roman Mitride"
+  description={`Show et démonstration de BMX Flatland en solo (5 à 15 min) ou en duo (jusqu’à 30 min) par un rider professionnel, partout en France. Dès ${tarifs.showAPartirDe} €, devis sur mesure.`}
   slug="show-bmx"
   serviceName="Show BMX Flatland"
   offre={{ '@type': 'Offer', priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: tarifs.showAPartirDe } }}
