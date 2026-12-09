@@ -1,0 +1,9 @@
+---
+// Titre à gauche, texte à droite.
+interface Props { titre: string; id?: string }
+const { titre, id } = Astro.props;
+---
+<section id={id} class="cadre grid scroll-mt-20 gap-x-16 gap-y-5 pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-24">
+  <h2 class="titre titre-2">{titre}</h2>
+  <div class="texte max-w-2xl"><slot /></div>
+</section>

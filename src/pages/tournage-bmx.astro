@@ -1,45 +1,61 @@
 ---
-import { identite, technique, medias } from '../content/site';
+import { getImage } from 'astro:assets';
 import ServicePage from '../layouts/ServicePage.astro';
+import Bloc from '../components/Bloc.astro';
+import Fiche from '../components/Fiche.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import { photo } from '../content/photos';
+import { credits, identite, medias } from '../content/site';
+const img = await getImage({ src: photo(medias.pages.tournage.photo), width: 1500, format: 'avif' });
+const planche = await Promise.all(([
+  ['bmx-flatland-statue-vertical.jpg', 'Rotation du BMX au crépuscule, devant une statue et des grilles en fer forgé', 'Au crépuscule'],
+  ['bmx-flatland-vue-plongee-ombre.jpg', 'Vue en plongée d’une figure de BMX Flatland, l’ombre du rider projetée sur un sol rayé', 'En plongée, au soleil'],
+  ['bmx-flatland-mur-raye-dos.jpg', 'Roman Mitride de dos, pied levé, devant un mur à rayures noires et blanches', 'Devant un fond graphique'],
+] as const).map(async ([f, alt, legende]) => ({ alt, legende, i: await getImage({ src: photo(f), width: 900, format: 'webp' }) })));
 ---
 <ServicePage
   title="Rider BMX pour tournage et publicité · Roman Mitride"
   description="Tournage BMX : rider professionnel de Flatland pour vos vidéos, shootings photo, publicités et clips, sur sol plat, partout en France."
-  h1="Rider BMX pour vos tournages et vos images"
-  intro="Vidéo, photo, publicité, clip ou contenu de marque : un rider professionnel de BMX Flatland pour donner du mouvement et de l’énergie à vos images."
-  image={photo(medias.pages.tournage.photo)}
-  imageAlt={medias.pages.tournage.alt}
   slug="tournage-bmx"
   serviceName="Tournage BMX"
-  fiche={[
+>
+  <Fragment slot="head"><link rel="preload" as="image" href={img.src} fetchpriority="high" /></Fragment>
+  <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt={medias.pages.tournage.alt} fetchpriority="high" decoding="sync"
+    class="aspect-square w-full object-cover md:aspect-auto md:h-[72svh] md:object-[center_34%]" />
+  <section class="cadre grid gap-x-16 gap-y-5 pt-10 md:grid-cols-2 md:pt-14">
+    <h1 class="titre titre-1">Rider BMX pour vos tournages et vos images</h1>
+    <p class="max-w-xl self-end text-lg">Vidéo, photo, publicité, clip ou contenu de marque : un rider professionnel de BMX Flatland pour donner du mouvement et de l’énergie à vos images.</p>
+  </section>
+
+  <Fiche lignes={[
     { label: 'Formats', valeur: 'Vidéo, photo, publicité, clip, contenu de marque' },
     { label: 'Lieux', valeur: 'Intérieur ou extérieur, sur sol plat' },
     { label: 'Tarif', valeur: 'Sur devis, discuté au téléphone' },
     { label: 'Zone', valeur: identite.zoneCourte },
-  ]}
->
+  ]} />
+
+  <section class="cadre grid items-center gap-x-16 gap-y-10 pt-16 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:pt-24">
+    <div class="aspect-[9/14] overflow-hidden"><LazyVideo name={medias.pages.tournage.video} label="Figures de BMX Flatland sur une esplanade devant un bâtiment vitré" /></div>
+    <div class="texte max-w-2xl text-lg">
   <p>
     Le BMX Flatland est un sport profondément visuel : des rotations, des équilibres, des lignes de vélo qui dessinent des formes
     dans l’espace. Pour un <strong>tournage BMX</strong>, cette discipline a un avantage unique : elle se pratique sur place, sur
     un sol plat, sans rampe ni module à installer. Le rider peut donc évoluer dans le décor que vous avez choisi : une rue, une
     place, un bâtiment, un studio ou un lieu de marque.
   </p>
+    </div>
+  </section>
 
-  <h2>Quels types de projets ?</h2>
+  <Bloc titre="Quels types de projets ?">
   <ul>
     <li><strong>Publicité</strong> : un rider pour incarner le mouvement, l’agilité ou le style urbain d’une marque.</li>
     <li><strong>Clip musical</strong> : des figures qui suivent le rythme et donnent une identité visuelle forte.</li>
     <li><strong>Contenu de marque et réseaux sociaux</strong> : vidéos courtes, formats verticaux, séances photo.</li>
     <li><strong>Photo</strong> : séances en extérieur ou en studio, à l’heure dorée comme de nuit.</li>
   </ul>
+  </Bloc>
 
-  <div class="not-prose my-8 aspect-[9/16] max-w-xs overflow-hidden rounded-3xl sm:max-w-sm">
-    <LazyVideo name={medias.pages.tournage.video} label="Figures de BMX Flatland sur une esplanade devant un bâtiment vitré" />
-  </div>
-
-  <h2>Pourquoi le Flatland fonctionne à l’image</h2>
+  <Bloc titre="Pourquoi le Flatland fonctionne à l’image">
   <p>
     Parce que tout se passe au même endroit. Contrairement aux disciplines de rampe, le Flatland se joue dans un espace réduit,
     ce qui facilite le cadrage, la lumière et la répétition des prises. Les figures peuvent être refaites pour obtenir l’angle
@@ -50,8 +66,21 @@ import { photo } from '../content/photos';
     Les photos de ce site en donnent un aperçu : un mur rayé, un miroir d’eau, une statue au crépuscule. Le décor devient un
     partenaire de la figure, et chaque lieu raconte une histoire différente.
   </p>
+  </Bloc>
 
-  <h2>Comment on travaille ensemble</h2>
+  <section class="pt-20 md:pt-28" aria-label="Photos">
+    <div class="grid gap-1 md:grid-cols-3">
+      {planche.map(({ i, alt, legende }) => (
+        <figure>
+          <img src={i.src} width={i.attributes.width} height={i.attributes.height} alt={alt} loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" />
+          <figcaption class="px-6 pb-6 pt-2 text-sm text-attenue md:px-4">{legende}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="cadre text-sm text-attenue">Photos : {credits.weidemann}</p>
+  </section>
+
+  <Bloc titre="Comment on travaille ensemble">
   <p>
     Tout commence par un échange téléphonique : l’intention du projet, le lieu, le format, le planning. Je vous dis ce qui est
     réalisable sur le sol disponible et quelles figures serviront le mieux votre propos. Chaque devis est ensuite construit en
@@ -61,4 +90,6 @@ import { photo } from '../content/photos';
     {identite.zone} Vous organisez aussi un événement ? Découvrez le
     <a href="/show-bmx">show BMX Flatland</a> et l’<a href="/initiation-bmx">initiation BMX</a>.
   </p>
+  </Bloc>
+
 </ServicePage>

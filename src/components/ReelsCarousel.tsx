@@ -66,7 +66,7 @@ export default function ReelsCarousel({ reels, profil }: { reels: Reel[]; profil
               <button
                 type="button"
                 onClick={() => basculerSon(i)}
-                className="liquid-glass rounded-full px-4 py-2 text-sm text-white"
+                className="liquid-glass min-h-11 rounded-full px-4 py-2 text-sm text-white"
                 aria-pressed={son === i}
               >
                 {son === i ? 'Couper le son' : 'Activer le son'}
@@ -75,7 +75,7 @@ export default function ReelsCarousel({ reels, profil }: { reels: Reel[]; profil
                 href={r.post}
                 target="_blank"
                 rel="noopener"
-                className="text-sm text-white underline"
+                className="inline-flex min-h-11 items-center text-sm text-white underline"
                 onClick={() => track('reel-post-clic', { video: r.video })}
               >
                 Voir le post
@@ -89,7 +89,7 @@ export default function ReelsCarousel({ reels, profil }: { reels: Reel[]; profil
           <button type="button" onClick={() => defiler(-1)} className="liquid-glass h-11 w-11 rounded-full" aria-label="Vidéo précédente">←</button>
           <button type="button" onClick={() => defiler(1)} className="liquid-glass h-11 w-11 rounded-full" aria-label="Vidéo suivante">→</button>
         </div>
-        <a href={profil} target="_blank" rel="noopener me" className="btn-accent" onClick={() => track('instagram-suivre')}>
+        <a href={profil} target="_blank" rel="noopener me" className="btn !rounded-full" onClick={() => track('instagram-suivre')}>
           Suivre sur Instagram
         </a>
       </div>
