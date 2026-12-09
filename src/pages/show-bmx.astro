@@ -1,56 +1,71 @@
 ---
+import { getImage } from 'astro:assets';
 import ServicePage from '../layouts/ServicePage.astro';
+import Bloc from '../components/Bloc.astro';
+import Fiche from '../components/Fiche.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import { photo } from '../content/photos';
-import { TODO, identite, partenairesDuo, tarifs, technique, medias } from '../content/site';
+import { identite, partenairesDuo, tarifs, technique, medias } from '../content/site';
 const duo = partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1');
+const foule = await getImage({ src: photo(medias.pages.show.photo), width: 1920, format: 'webp' });
 ---
 <ServicePage
   title="Show BMX Flatland pour vos événements · Roman Mitride"
-  description={`Show BMX Flatland solo (5 à 15 min, plusieurs passages) ou duo (30 à 40 min) par un rider professionnel, partout en France. Dès ${tarifs.showAPartirDe} €, devis sur mesure.`}
-  h1="Show BMX Flatland pour vos événements"
-  intro="Une démonstration de BMX Flatland spectaculaire et accessible à tous les publics : en solo avec animation au micro, ou en duo avec un autre rider professionnel."
-  image={photo(medias.pages.show.photo)}
-  imageAlt={medias.pages.show.alt}
+  description={`Show BMX Flatland solo (5 à 15 min, plusieurs passages) ou duo (jusqu’à 30 min) par un rider professionnel, partout en France. Dès ${tarifs.showAPartirDe} €, devis sur mesure.`}
   slug="show-bmx"
   serviceName="Show BMX Flatland"
-  fiche={[
-    { label: 'Show solo', valeur: '5 à 15 minutes, plusieurs passages possibles dans la journée' },
-    { label: 'Show duo', valeur: '30 à 40 minutes, avec un autre rider pro' },
-    { label: 'Animation', valeur: 'Au micro, possible en solo' },
-    { label: 'Installation', valeur: 'Sol plat, aucune rampe ni module' },
-    { label: 'Surface', valeur: `${technique.surface}, sol plat et adhérent` },
-    { label: 'Tarif', valeur: `À partir de ${tarifs.showAPartirDe} €, devis discuté au téléphone` },
-    { label: 'Zone', valeur: identite.zoneCourte },
-  ]}
+  offre={{ '@type': 'Offer', priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: tarifs.showAPartirDe } }}
 >
+  <section class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div class="h-[58svh] md:h-auto md:max-h-[calc(100svh-4rem)] md:min-h-[38rem]">
+      <LazyVideo name={medias.pages.show.video} label="Extrait d’un show de BMX Flatland devant le public" />
+    </div>
+    <div class="max-w-3xl self-center px-6 pt-8 md:px-12 md:py-12 lg:px-16">
+      <h1 class="titre titre-1">Show BMX Flatland pour vos événements</h1>
+      <p class="mt-6 max-w-xl text-lg">Une démonstration de BMX Flatland spectaculaire et accessible à tous les publics : en solo avec animation au micro, ou en duo avec un autre rider professionnel.</p>
+    </div>
+  </section>
+
+  <section class="cadre pt-14 md:pt-20"><div class="texte max-w-3xl text-lg">
   <p>
     Un <strong>show BMX Flatland</strong>, c’est une démonstration où le rider fait tourner, pivoter et tenir son vélo en
     équilibre sur un sol plat, sans rampe ni tremplin. Les figures s’enchaînent sans interruption, comme une chorégraphie :
     le public voit tout, de près, et comprend immédiatement la difficulté. C’est ce qui fait du Flatland une animation idéale
     pour un événement, même quand personne dans l’assistance ne connaît le BMX.
   </p>
+  </div></section>
 
-  <h2>Le show solo</h2>
+  <Fiche lignes={[
+    { label: 'Show solo', valeur: '5 à 15 minutes, plusieurs passages possibles dans la journée' },
+    { label: 'Show duo', valeur: 'Jusqu’à 30 minutes, avec un autre rider pro' },
+    { label: 'Animation', valeur: 'Au micro, possible en solo' },
+    { label: 'Installation', valeur: 'Sol plat, aucune rampe ni module' },
+    { label: 'Surface', valeur: `${technique.surface}, sol plat et adhérent` },
+    { label: 'Tarif', valeur: `À partir de ${tarifs.showAPartirDe} €, devis discuté au téléphone` },
+    { label: 'Zone', valeur: identite.zoneCourte },
+  ]} />
+
+  <Bloc titre="Le show solo">
   <p>
     Le format le plus souple. Chaque passage dure <strong>entre 5 et 15 minutes</strong>, et plusieurs passages sont possibles
     dans la même journée : idéal pour rythmer un festival, relancer l’attention sur un salon ou créer des rendez-vous réguliers
     lors d’une fête de ville. Le show peut être accompagné d’une <strong>animation au micro</strong> : j’explique les figures,
     je fais participer le public, et chacun repart en ayant compris ce qu’il vient de voir.
   </p>
+  </Bloc>
 
-  <div class="not-prose my-8 aspect-[9/16] max-w-xs overflow-hidden rounded-3xl sm:max-w-sm">
-    <LazyVideo name={medias.pages.show.video} label="Extrait d’un show de BMX Flatland devant le public" />
-  </div>
-
-  <h2 id="duo">Le show duo</h2>
+  <Bloc titre="Le show duo" id="duo">
   <p>
-    Pour un temps fort plus long, le <strong>show duo</strong> dure <strong>entre 30 et 40 minutes</strong>. Je le présente avec un
+    Pour un temps fort plus long, le <strong>show duo</strong> dure <strong>jusqu’à 30 minutes</strong>. Je le présente avec un
     autre rider professionnel : {duo}, selon les disponibilités. Deux styles, deux lectures du Flatland, et un rythme
     qui tient le public du début à la fin : un format pensé pour la scène principale d’un événement.
   </p>
+  </Bloc>
 
-  <h2>Pour quels événements ?</h2>
+  <img src={foule.src} width={foule.attributes.width} height={foule.attributes.height} alt={medias.pages.show.alt} loading="lazy" decoding="async"
+    class="mt-16 aspect-[4/3] w-full object-cover md:mt-24 md:aspect-[21/9] md:object-[center_40%]" />
+
+  <Bloc titre="Pour quels événements ?">
   <p>
     Le show s’adapte à la plupart des contextes : <strong>animation BMX pour un festival</strong>, fête de ville ou marché de Noël
     organisé par une mairie, salon professionnel ou grand public, soirée ou séminaire d’entreprise, inauguration, journée
@@ -62,20 +77,24 @@ const duo = partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1');
     <li><strong>Festivals</strong> : un temps fort visuel entre deux concerts, ou plusieurs passages dans la journée.</li>
     <li><strong>Salons et entreprises</strong> : attirer du monde sur un stand, animer une soirée ou un séminaire.</li>
   </ul>
+  </Bloc>
 
-  <h2>Ce qu’il faut prévoir</h2>
+  <Bloc titre="Ce qu’il faut prévoir">
   <p>
     Il faut prévoir <strong>{technique.surface}</strong> de <strong>sol plat</strong> et adhérent : pas de rampe, pas de module, pas de montage. Les besoins précis
     (sonorisation pour l’animation au micro, horaires, accès) sont vus ensemble lors de notre échange téléphonique, pour
     adapter la démonstration à votre lieu et à votre public.
   </p>
+  </Bloc>
 
-  <h2>Tarif et devis</h2>
+  <Bloc titre="Tarif et devis">
   <p>
     Les shows commencent à <strong>{tarifs.showAPartirDe} €</strong>. {tarifs.mentionDevis} {identite.zone}
   </p>
   <p>
     Vous hésitez entre un show et une <a href="/initiation-bmx">initiation BMX</a> ? Les deux se combinent très bien : le public
-    regarde, puis essaie. Consultez aussi les <a href="/faq">questions fréquentes</a>.
+    regarde, puis essaie.
   </p>
+  </Bloc>
+
 </ServicePage>

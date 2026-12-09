@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { identite, phraseCitable, credits, presse } from '../content/site';
+import { identite, phraseCitable, palmares, credits, presse, editeur, tarifs } from '../content/site';
 import Nav from '../components/Nav.astro';
 
 interface Props {
@@ -14,7 +14,6 @@ const { title, description, noindex = false, jsonld = [], ogImage: og } = Astro.
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(path === '' ? '/' : path, Astro.site).href;
 const ogImage = new URL(og ?? '/og-image.jpg', Astro.site).href;
-const portraitImage = new URL('/og-image.jpg', Astro.site).href;
 
 const person = {
   '@context': 'https://schema.org',
@@ -24,10 +23,11 @@ const person = {
   jobTitle: identite.metier,
   description: phraseCitable,
   url: 'https://romanmitride.fr/',
-  image: portraitImage,
+  image: new URL('/og-image.jpg', Astro.site).href,
   email: `mailto:${identite.email}`,
   telephone: '+33628783455',
   homeLocation: [{ '@type': 'Place', name: 'Pau, France' }, { '@type': 'Place', name: 'Bordeaux, France' }],
+  award: palmares.map((p) => `${p.rang}, ${p.libelle} ${p.annee}`),
   sameAs: [identite.instagram, identite.tiktok],
   // Interview BICROSS MAGAZINE : uniquement sur l'accueil, où la section visible l'affiche.
   ...(path === '/' && {
@@ -35,6 +35,9 @@ const person = {
       '@type': 'Article',
       name: 'Interview de Roman Mitride',
       about: { '@id': 'https://romanmitride.fr/#roman' },
+      url: 'https://romanmitride.fr/#presse',
+      author: { '@type': 'Organization', name: presse.magazine },
+      publisher: { '@type': 'Organization', name: presse.magazine },
       isPartOf: {
         '@type': 'PublicationIssue',
         issueNumber: presse.numero,
@@ -45,6 +48,24 @@ const person = {
   }),
 };
 
+// Activité (prestations) : zones desservies et prix de départ, reliés à la personne.
+const activite = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://romanmitride.fr/#activite',
+  name: 'Roman Mitride · BMX Flatland',
+  legalName: editeur.association,
+  url: 'https://romanmitride.fr/',
+  image: new URL('/og-image.jpg', Astro.site).href,
+  email: `mailto:${identite.email}`,
+  telephone: '+33628783455',
+  priceRange: `Shows à partir de ${tarifs.showAPartirDe} €, initiations à partir de ${tarifs.initiationAPartirDe} €`,
+  address: { '@type': 'PostalAddress', streetAddress: '372 avenue Thiers', postalCode: '33000', addressLocality: 'Bordeaux', addressCountry: 'FR' },
+  areaServed: [{ '@type': 'City', name: 'Pau' }, { '@type': 'City', name: 'Bordeaux' }, { '@type': 'Country', name: 'France' }],
+  founder: { '@id': 'https://romanmitride.fr/#roman' },
+  sameAs: [identite.instagram, identite.tiktok],
+};
+
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC;
 const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
 ---
@@ -53,11 +74,10 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js')</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#171917" />
+    <meta name="theme-color" content="#171b21" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -74,7 +94,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
     <meta property="og:image:alt" content={`${identite.nom}, ${identite.metier.toLowerCase()}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
-    <script type="application/ld+json" set:html={JSON.stringify([person, ...jsonld])} />
+    <script type="application/ld+json" set:html={JSON.stringify([person, activite, ...jsonld])} />
     {umamiSrc && umamiId && (
       <script is:inline>
         // CNIL : provenance limitée au domaine (jamais le chemin ni les paramètres).
@@ -84,47 +104,28 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
     )}
   </head>
   <body class="min-h-screen font-sans antialiased">
-    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-accent">Aller au contenu</a>
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn">Aller au contenu</a>
     <Nav />
     <div id="contenu"><slot /></div>
 
-    <footer class="border-t border-ligne mt-24">
-      <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 text-sm text-attenue md:grid-cols-3">
+    <footer class="mt-16 border-t border-ligne">
+      <div class="cadre grid gap-8 py-12 text-[0.95rem] md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p class="font-display text-2xl text-texte">Roman Mitride</p>
-          <p class="mt-2">Rider professionnel de BMX Flatland · {identite.villes} · toute la France</p>
+          <p class="titre titre-3">Roman Mitride</p>
+          <p class="mt-2 text-attenue">BMX Flatland, entre Pau et Bordeaux.<br />Photos : {credits.weidemann}, sauf mention contraire.</p>
         </div>
-        <nav aria-label="Pages" class="flex flex-col gap-2">
-          <a href="/show-bmx" class="hover:text-texte">Show BMX</a>
-          <a href="/initiation-bmx" class="hover:text-texte">Initiation BMX</a>
-          <a href="/tournage-bmx" class="hover:text-texte">Tournages & images</a>
-          <a href="/faq" class="hover:text-texte">FAQ</a>
-          <a href="/#devis" class="hover:text-texte" data-umami-event="devis-clic" data-umami-event-emplacement="footer">Demander un devis</a>
+        <nav aria-label="Réseaux" class="flex flex-col">
+          <a href={identite.instagram} class="lien-pied" rel="me noopener">Instagram</a>
+          <a href={identite.tiktok} class="lien-pied" rel="me noopener">TikTok</a>
         </nav>
-        <div class="flex flex-col gap-2">
-          <a href={identite.instagram} class="hover:text-texte" rel="me noopener">Instagram @romanmitride</a>
-          <a href={identite.tiktok} class="hover:text-texte" rel="me noopener">TikTok @roman_mitride</a>
-          <a href="/mentions-legales" class="hover:text-texte">Mentions légales</a>
-          <a href="/confidentialite" class="hover:text-texte">Règles de confidentialité</a>
-          <a href="/confidentialite-evenementiel.html" class="hover:text-texte">Confidentialité · Prospector événementiel</a>
-        </div>
+        <nav aria-label="Informations légales" class="flex flex-col">
+          <a href="/mentions-legales" class="lien-pied">Mentions légales</a>
+          <a href="/confidentialite" class="lien-pied">Règles de confidentialité</a>
+        </nav>
       </div>
-      <p class="mx-auto max-w-6xl px-6 pb-10 text-xs text-attenue">
-        Photos : {credits.weidemann}, sauf mention contraire. ·
-        Ce site présente aussi les outils personnels « Deneb » et « BMX Flatland Prospector » utilisés par Roman MITRIDE
-        (<a class="underline" href="/confidentialite">règles de confidentialité</a>).
-        L’outil « Prospector événementiel » a ses propres
-        <a class="underline" href="/confidentialite-evenementiel.html">règles de confidentialité</a>.
-      </p>
     </footer>
 
     <script>
-      // Apparition des sections au scroll.
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-      }, { rootMargin: '0px 0px -80px 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
       // Vidéos différées : chargées et lues seulement une fois visibles, jamais si « réduire les animations ».
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const vio = new IntersectionObserver((entries) => {

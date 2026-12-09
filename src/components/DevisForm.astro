@@ -5,7 +5,7 @@ const formspree = import.meta.env.PUBLIC_FORMSPREE_ID;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const actif = Boolean(formspree && sitekey);
 const prestations = ['Show solo', 'Show duo', 'Initiation BMX', 'Tournage & images', 'Je ne sais pas encore'];
-const champ = 'mt-1 w-full rounded-xl border border-ligne bg-fond px-4 py-3 text-texte placeholder:text-attenue/70 focus:border-accent';
+const champ = 'champ';
 ---
 <form
   id="devis-form"
@@ -15,7 +15,7 @@ const champ = 'mt-1 w-full rounded-xl border border-ligne bg-fond px-4 py-3 text
   novalidate
   data-actif={actif ? '1' : '0'}
 >
-  <p class="sm:col-span-2 text-sm text-attenue">Les champs marqués * sont obligatoires.</p>
+  <p class="sm:col-span-2 text-sm">Les champs marqués * sont obligatoires.</p>
   <label class="text-sm">Nom *<input name="nom" required autocomplete="name" class={champ} /></label>
   <label class="text-sm">E-mail *<input name="email" type="email" required autocomplete="email" class={champ} /></label>
   <label class="text-sm">Téléphone *<input name="telephone" type="tel" required autocomplete="tel" pattern="[0-9 +.()-]{10,}" class={champ} /></label>
@@ -33,15 +33,15 @@ const champ = 'mt-1 w-full rounded-xl border border-ligne bg-fond px-4 py-3 text
   <div aria-hidden="true" class="absolute -left-[9999px]"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
 
   <label class="flex items-start gap-3 text-sm sm:col-span-2">
-    <input type="checkbox" name="consentement" required class="mt-1 h-4 w-4 accent-[#ddbb7f]" />
+    <input type="checkbox" name="consentement" required data-nom="Accord pour être recontacté" class="mt-0.5 h-6 w-6 shrink-0 accent-[#171b21]" />
     <span>J’accepte que ces informations soient utilisées pour répondre à ma demande de devis.
       <a href="/confidentialite#visiteurs" class="underline">En savoir plus</a> *</span>
   </label>
 
-  {sitekey && <div class="cf-turnstile sm:col-span-2" data-sitekey={sitekey} data-theme="dark" data-language="fr"></div>}
+  {sitekey && <div class="cf-turnstile sm:col-span-2" data-sitekey={sitekey} data-theme="light" data-language="fr"></div>}
 
   <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
-    <button type="submit" class="btn-accent" data-umami-event="devis-envoi-clic">Envoyer ma demande</button>
+    <button type="submit" class="btn" data-umami-event="devis-envoi-clic">Envoyer ma demande</button>
     <p id="devis-statut" role="status" aria-live="polite" class="text-sm"></p>
   </div>
 </form>
@@ -60,7 +60,7 @@ const champ = 'mt-1 w-full rounded-xl border border-ligne bg-fond px-4 py-3 text
     if (!form.checkValidity()) {
       const invalides = [...form.elements].filter((el) => !(el as HTMLInputElement).checkValidity()) as HTMLElement[];
       invalides.forEach((el) => el.setAttribute('aria-invalid', 'true'));
-      statut.textContent = 'Merci de compléter : ' + invalides.map((el) => el.closest('label')?.textContent?.split('*')[0].trim()).join(', ') + '.';
+      statut.textContent = 'Merci de compléter : ' + invalides.map((el) => el.dataset.nom ?? el.closest('label')?.textContent?.split('*')[0].trim()).join(', ') + '.';
       invalides[0]?.focus();
       return;
     }
@@ -83,5 +83,5 @@ const champ = 'mt-1 w-full rounded-xl border border-ligne bg-fond px-4 py-3 text
 </script>
 
 <style>
-  [aria-invalid='true'] { border-color: #f2a7a7; }
+  [aria-invalid='true'] { border-color: #a11c1c; }
 </style>

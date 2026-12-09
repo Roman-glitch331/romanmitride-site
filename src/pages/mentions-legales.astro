@@ -5,7 +5,7 @@ import ContactLinks from '../components/ContactLinks.astro';
 ---
 <Base title="Mentions légales · Roman Mitride" description="Mentions légales de romanmitride.fr : éditeur du site, directeur de la publication, hébergeur, propriété intellectuelle et données personnelles.">
   <main class="legal mx-auto max-w-3xl px-6 pt-36 pb-16 leading-relaxed">
-    <h1 class="text-3xl font-semibold">Mentions légales</h1>
+    <h1 class="titre titre-2">Mentions légales</h1>
 
     <h2>Éditeur du site</h2>
     <p>{editeur.association}, {editeur.forme}<br />
@@ -23,10 +23,15 @@ import ContactLinks from '../components/ContactLinks.astro';
     <h2>Propriété intellectuelle</h2>
     <p>Les textes, photos et vidéos de ce site appartiennent à {identite.nom} ou à leurs auteurs respectifs.
       Toute reproduction sans autorisation est interdite.</p>
-    <p>Crédits photo : {credits.weidemann} (séance « Beans »). Photo de show avec le public : {credits.public}.</p>
+    <p>Crédits photo : {credits.weidemann} (séance « Beans »).</p>
 
     <h2>Données personnelles</h2>
     <p>Voir les <a href="/confidentialite">règles de confidentialité</a>.</p>
+
+    <h2>Outils personnels</h2>
+    <p>Ce site présente aussi les outils personnels « Deneb » et « BMX Flatland Prospector » utilisés par Roman MITRIDE
+      (<a href="/confidentialite">règles de confidentialité</a>). L’outil « Prospector événementiel » a ses propres
+      <a href="/confidentialite-evenementiel.html">règles de confidentialité</a>.</p>
   </main>
 </Base>
 
