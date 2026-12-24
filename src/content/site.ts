@@ -34,9 +34,10 @@ export const tarifs = {
     'Chaque devis est construit en fonction de la prestation : il est donc discuté au téléphone avant sa rédaction.',
 };
 
-// Conditions techniques (confirmées par Roman le 2026-09-29).
+// Conditions techniques (confirmées par Roman le 2026-12-23).
 export const technique = {
-  surface: '40 m² minimum',
+  surface: '8 × 8 m',
+  surfaceInitiation: '15 × 15 m',
 };
 
 // Section « Dans la presse » de l'accueil (interview BICROSS MAGAZINE n°10, été 2026, rubrique Flatland).
@@ -83,7 +84,7 @@ export const cartes = [
   { titre: 'Show duo', href: '/show-bmx#duo', video: 'show-bmx-flatland-public',
     texte: `Jusqu’à 30 minutes à deux riders pros : ${partenairesDuo.join(', ').replace(/, ([^,]*)$/, ' ou $1')}.` },
   { titre: 'Initiation BMX', href: '/initiation-bmx', video: 'initiation-bmx-gymnase',
-    texte: 'Faire essayer le BMX à votre public, jusqu’à 8 vélos fournis.' },
+    texte: 'Faire essayer le BMX à votre public, 7 vélos fournis.' },
   { titre: 'Tournages & images', href: '/tournage-bmx', video: 'hero-bmx-flatland-coucher-de-soleil',
     texte: 'Vidéo, photo, publicité, clip, contenu de marque : un rider pour vos images.' },
 ];
