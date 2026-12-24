@@ -17,6 +17,11 @@ def ssh(cmd, data=None):
 
 print('1/4 build'); subprocess.run('npm run build', shell=True, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
+# Sans .env, le build passe mais le formulaire de devis et les statistiques sont coupés (vécu du 9 au 24/12/2026).
+accueil = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
+for motif, quoi in (('formspree.io/f/', 'formulaire de devis'), ('data-sitekey=', 'anti-robot du formulaire'), ('data-website-id=', 'statistiques')):
+    if motif not in accueil: sys.exit(f'Arrêt : {quoi} absent de la page, le fichier .env manque sans doute.')
+
 print('2/4 CSP (empreintes des scripts et styles intégrés)')
 def h(s): return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
 scripts, styles = set(), set()

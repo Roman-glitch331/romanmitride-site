@@ -5,12 +5,12 @@ import Bloc from '../components/Bloc.astro';
 import Fiche from '../components/Fiche.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import { photo } from '../content/photos';
-import { identite, tarifs, medias } from '../content/site';
+import { identite, tarifs, technique, medias } from '../content/site';
 const img = await getImage({ src: photo(medias.pages.initiation.photo), width: 1500, format: 'avif' });
 ---
 <ServicePage
   title="Initiation BMX Flatland pour votre public · Roman Mitride"
-  description="Initiation BMX Flatland par un rider professionnel pour collectivités, festivals et entreprises : jusqu’à 8 vélos fournis, partout en France."
+  description="Initiation BMX Flatland par un rider professionnel pour collectivités, festivals et entreprises : 7 vélos fournis, partout en France."
   slug="initiation-bmx"
   serviceName="Initiation BMX Flatland"
   offre={{ '@type': 'Offer', priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: tarifs.initiationAPartirDe } }}
@@ -20,14 +20,15 @@ const img = await getImage({ src: photo(medias.pages.initiation.photo), width: 1
     class="aspect-[4/3] w-full object-cover md:aspect-[21/9] md:object-[center_60%]" />
   <section class="cadre grid gap-x-16 gap-y-5 pt-10 md:grid-cols-2 md:pt-14">
     <h1 class="titre titre-1">Initiation BMX Flatland</h1>
-    <p class="max-w-xl self-end text-lg">Passer du statut de spectateur à celui de rider : une initiation au BMX Flatland encadrée par un professionnel, avec jusqu’à 8 vélos fournis.</p>
+    <p class="max-w-xl self-end text-lg">Passer du statut de spectateur à celui de rider : une initiation au BMX Flatland encadrée par un professionnel, avec 7 vélos fournis.</p>
   </section>
 
   <Fiche lignes={[
-    { label: 'Matériel', valeur: 'Jusqu’à 8 vélos fournis' },
+    { label: 'Matériel', valeur: '7 vélos fournis' },
     { label: 'Public', valeur: 'Adapté lors de l’échange téléphonique' },
     { label: 'Durée', valeur: 'Sur une demi-journée, en fonction du rythme de passage de votre événement et de l’espace disponible' },
     { label: 'Installation', valeur: 'Sol plat, aucune rampe ni module' },
+    { label: 'Surface', valeur: `${technique.surfaceInitiation}, sol plat et adhérent` },
     { label: 'Tarif', valeur: `À partir de ${tarifs.initiationAPartirDe} €, devis discuté au téléphone` },
     { label: 'Zone', valeur: identite.zoneCourte },
   ]} />
@@ -46,7 +47,7 @@ const img = await getImage({ src: photo(medias.pages.initiation.photo), width: 1
 
   <Bloc titre="Comment se passe une initiation ?">
   <p>
-    Je fournis <strong>jusqu’à 8 vélos</strong>, ce qui permet de faire tourner les participants et de garder un rythme soutenu.
+    Je fournis <strong>7 vélos</strong>, ce qui permet de faire tourner les participants et de garder un rythme soutenu.
     Chaque atelier commence par une courte démonstration pour montrer ce qu’est le Flatland, puis chacun passe à la pratique,
     guidé pas à pas. Les exercices sont choisis selon l’âge et l’aisance des participants : l’objectif n’est pas la performance,
     mais le plaisir de réussir quelque chose de nouveau sur un vélo.
